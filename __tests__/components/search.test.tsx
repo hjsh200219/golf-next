@@ -38,6 +38,18 @@ describe('SearchBar compact (map sheet header)', () => {
 });
 
 describe('SearchBar', () => {
+  it('limits the date picker to D+30 from KST today at the year boundary', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-12-31T15:00:00Z'));
+      const { container } = render(<SearchBar />);
+      fireEvent.click(screen.getByTitle('날짜 직접 선택'));
+      expect(container.querySelector('input[type="date"]')).toHaveAttribute('max', '2027-01-31');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
   });

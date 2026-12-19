@@ -8,9 +8,9 @@ export default class RayCastleScraper extends BaseScraper {
   async scrape(): Promise<TeeTimeRow[]> {
     const origin = 'https://www.sjraycastle.com';
 
-    // Reservation page is accessible without login
+    // The site's login return URL uses date=YYYYMMDD. SelectedDate silently loads tomorrow.
     const res = await this.fetch(
-      `${origin}/Golf/Booking/Reservation.aspx?SelectedDate=${this.dateDash}`,
+      `${origin}/Golf/Booking/Reservation.aspx?date=${this.date}`,
       {
         headers: {
           ...this.commonHeaders(origin, `${origin}/Golf/Booking/Reservation.aspx`),
@@ -22,6 +22,14 @@ export default class RayCastleScraper extends BaseScraper {
     const html = await res.text();
     const $ = this.parseHtml(html);
     const rows: TeeTimeRow[] = [];
+
+    // Check all slot links before parsing, including rows without a matching course header.
+    $('table.timeScroll a[onclick]').each((_, link) => {
+      const slotDate = $(link).attr('onclick')?.match(/fnLoginMove\((\d{8})\)/)?.[1];
+      if (slotDate && slotDate !== this.date) {
+        throw new Error(`raycastle date mismatch: requested ${this.date}, received ${slotDate}`);
+      }
+    });
 
     // Structure: timeTbl (course header) followed by timeScroll (tee time data)
     // timeTbl row 0 = course name, row 1 = "1부" "2부" headers

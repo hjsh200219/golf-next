@@ -82,7 +82,7 @@ export function clubKeyboard(clubs: ClubLike[]): InlineKeyboardMarkup {
   return { inline_keyboard: chunk(buttons, CLUB_COLUMNS) };
 }
 
-/** Build a date keyboard (D+1..D+14). Picking a date advances to the range step. */
+/** Build a date keyboard. Picking a date advances to the range step. */
 export function dateKeyboard(club: string, now?: number): InlineKeyboardMarkup {
   const buttons = datesInRange(now).map((date) => ({
     text: date,

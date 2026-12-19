@@ -1,3 +1,4 @@
+import { SCRAPE_HORIZON_DAYS } from '@/lib/utils/scrapeWindow';
 import { NextRequest, NextResponse } from 'next/server';
 import { createLogger } from '@/lib/logger';
 import { sendMessage, answerCallbackQuery } from '@/lib/telegram/client';
@@ -180,7 +181,7 @@ async function handleCallback(cb: TgCallback): Promise<void> {
       timeFrom: fmtTime(from),
       timeTo: fmtTime(to),
     });
-    if (result.reason === 'out_of_range') await send(chatId, '조회 가능 기간(내일~14일)을 벗어났습니다');
+    if (result.reason === 'out_of_range') await send(chatId, `조회 가능 기간(내일~${SCRAPE_HORIZON_DAYS}일)을 벗어났습니다`);
     else if (result.reason === 'cap') await send(chatId, `최대 ${MAX_ACTIVE_YANGJU_WATCHES}개까지 등록할 수 있습니다`);
     else if (result.reason === 'duplicate') await send(chatId, '이미 등록된 알림입니다');
     else if (result.ok) await send(chatId, `알림 등록 완료\n양주CC / ${fmtDate(parts.date)} / ${fmtTime(from)}~${fmtTime(to)}`);

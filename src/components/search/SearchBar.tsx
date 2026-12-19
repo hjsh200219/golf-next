@@ -2,7 +2,8 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useCallback, useState } from 'react';
-import { getNextNDays, formatDateKorean, formatDateShort, toDateString } from '@/lib/utils/date';
+import { getNextNDays, formatDateKorean, formatDateShort, kstToday, toDateString } from '@/lib/utils/date';
+import { SCRAPE_HORIZON_DAYS } from '@/lib/utils/scrapeWindow';
 
 const DAY_LABELS = ['내일', '모레', '글피'];
 
@@ -115,6 +116,7 @@ export default function SearchBar({ onSearch, compact = false }: SearchBarProps)
               type="date"
               value={selectedDate}
               min={toDateString(tomorrow)}
+              max={kstToday(Date.now() + SCRAPE_HORIZON_DAYS * 86_400_000)}
               onChange={(e) => {
                 if (e.target.value) selectDate(e.target.value);
               }}

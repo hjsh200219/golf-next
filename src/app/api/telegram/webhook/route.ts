@@ -1,3 +1,4 @@
+import { SCRAPE_HORIZON_DAYS } from '@/lib/utils/scrapeWindow';
 import { NextRequest, NextResponse } from 'next/server';
 import { createLogger } from '@/lib/logger';
 import { createAdminClient } from '@/lib/supabase/server';
@@ -188,7 +189,7 @@ async function handleCallback(cb: TelegramCallbackQuery): Promise<void> {
     // Branch on reason BEFORE ok: createWatch returns ok:true with
     // reason:'duplicate', so an ok-first check would mask the duplicate message.
     if (result.reason === 'out_of_range') {
-      await sendMessage(chatId, '조회 가능 기간(내일~14일)을 벗어났습니다');
+      await sendMessage(chatId, `조회 가능 기간(내일~${SCRAPE_HORIZON_DAYS}일)을 벗어났습니다`);
     } else if (result.reason === 'inactive_club') {
       await sendMessage(chatId, '비활성 골프장입니다');
     } else if (result.reason === 'cap') {

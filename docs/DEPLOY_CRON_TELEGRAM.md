@@ -13,6 +13,13 @@ Apply `supabase/migrations/011_telegram_watches.sql` to the Supabase project (ta
 
 ## 3. Crons → Vercel (Task 1a) — ✅ DONE (2026-08-07)
 `vercel.json` declares three crons (`/api/scrape/cron` @ `0 * * * *`, `/api/telegram/check` @ `50 * * * *`, `/api/telegram/yangju/check` @ `55 * * * *`).
+
+The scrape cron uses `SCRAPE_HORIZON_DAYS` in `src/lib/utils/scrapeWindow.ts`. The web date picker and Telegram use the same horizon. Apps can read it from `GET /api/meta` (`{"horizonDays":30}`).
+
+- Even UTC hours collect D+1–7 every two hours.
+- Odd UTC hours rotate through D+8–13, D+14–19, D+20–25 and D+26–30 when the UTC hour modulo 8 is 1, 3, 5 and 7 respectively. Each offset runs every eight hours, with at most seven dates per run.
+- Dispatch still uses the server calendar. CDN warming still covers KST today through D+7 every hour. The onetheclub backup still runs at :30 for D+1–7.
+
 1. ✅ Vercel Pro confirmed (Hobby caps cron at 1/day — hourly would fail deploy).
 2. ✅ All three crons registered (`vercel crons ls`).
 3. ✅ Hourly firing verified in `scrape_club_results`: runs land at `:00`–`:01` UTC every hour, 18+ consecutive hours with no gap.

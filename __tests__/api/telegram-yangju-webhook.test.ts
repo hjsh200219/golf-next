@@ -185,3 +185,12 @@ describe('reserve flow', () => {
     expect(text).toContain('마감');
   });
 });
+
+it('reports the current watch horizon for an out-of-range date', async () => {
+  const { POST } = await import('@/app/api/telegram/yangju/webhook/route');
+  const { createYangjuWatch } = await import('@/lib/telegram-yangju/watches');
+  vi.mocked(createYangjuWatch).mockResolvedValueOnce({ ok: false, reason: 'out_of_range' });
+  const data = 'w|s=done|yangju|20260602|0700-0800';
+  await POST(req({ callback_query: { id: 'c', message: { chat: { id: 1 } }, data } }));
+  expect(sendMessage.mock.calls[0][1]).toContain('조회 가능 기간(내일~30일)');
+});

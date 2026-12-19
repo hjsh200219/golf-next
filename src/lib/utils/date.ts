@@ -1,3 +1,10 @@
+const KST_OFFSET_MS = 9 * 3600 * 1000;
+
+/** Current date in KST (UTC+9, no DST) as `YYYY-MM-DD`. */
+export function kstToday(now: number = Date.now()): string {
+  return new Date(now + KST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
 const KOREAN_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 export function getKoreanDayOfWeek(date: Date): string {

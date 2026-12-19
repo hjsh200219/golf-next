@@ -13,7 +13,7 @@ const log = createLogger('scrape');
 // logins get FN_COMMON_001, a newer login kicks the older token (FM_LOGIN_002).
 const SINGLE_SESSION_CLUBS = new Set(['onetheclub', 'skyvalley', 'pinestone', 'namchuncheon_new']);
 
-// Serial chain: up to 14 dates × ~25s of onetheclub scraping must outlive the
+// Serial chain: up to 7 dates per cron run × ~25s of onetheclub scraping must outlive the
 // response, so give waitUntil room beyond the platform default.
 export const maxDuration = 800;
 

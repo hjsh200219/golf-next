@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createLogger } from '@/lib/logger';
+import { scrapeWindow } from '@/lib/utils/scrapeWindow';
 
 const log = createLogger('scrape/cron');
 
@@ -32,14 +33,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // Split 14 days across hours to avoid overwhelming serverless limits
-  // Even hours: D+1 ~ D+7, Odd hours: D+8 ~ D+14
-  const hour = new Date().getUTCHours();
-  const isEvenHour = hour % 2 === 0;
-  const startDay = isEvenHour ? 1 : 8;
-  const endDay = isEvenHour ? 7 : 14;
-
   const today = new Date();
+  const { startDay, endDay } = scrapeWindow(today.getUTCHours());
   const dates: string[] = [];
   for (let i = startDay; i <= endDay; i++) {
     const d = new Date(today);

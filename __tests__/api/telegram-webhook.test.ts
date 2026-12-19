@@ -253,7 +253,7 @@ describe('POST /api/telegram/webhook', () => {
 
     expect(res.status).toBe(200);
     expect(answerCallbackQuery).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(sendMessage).mock.calls[0][1]).toContain('조회 가능 기간');
+    expect(vi.mocked(sendMessage).mock.calls[0][1]).toContain('조회 가능 기간(내일~30일)');
   });
 
   it('createWatch inactive_club → Korean message, answers query, 200', async () => {

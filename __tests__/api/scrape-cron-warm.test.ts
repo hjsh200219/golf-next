@@ -52,6 +52,19 @@ describe('GET /api/scrape/cron — tee-times warm-up', () => {
     ].map((d) => `${APP}/api/tee-times?date=${d}`));
   });
 
+  it('selects by UTC hour, dispatches from the host calendar and warms from KST midnight', async () => {
+    const now = new Date('2026-12-31T15:00:00Z'); // Jan 1 in Korea
+    vi.setSystemTime(now);
+    const res = await GET(cronRequest());
+    const dates = now.getDate() === 31
+      ? ['2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29', '2027-01-30']
+      : ['2027-01-27', '2027-01-28', '2027-01-29', '2027-01-30', '2027-01-31'];
+    expect(await res.json()).toMatchObject({ range: 'D+26 ~ D+30', dates });
+    const dispatch = fetchMock.mock.calls.find(([url]) => url === `${APP}/api/scrape`);
+    expect(JSON.parse(dispatch?.[1].body)).toEqual({ dates });
+    expect(fetchMock.mock.calls.map(([url]) => url)).toContain(`${APP}/api/tee-times?date=2027-01-01`);
+  });
+
   it('still reports the scrape when a warm-up request fails', async () => {
     fetchMock.mockImplementation(async (url: string) => {
       if (String(url).includes('/api/tee-times')) throw new Error('network down');
