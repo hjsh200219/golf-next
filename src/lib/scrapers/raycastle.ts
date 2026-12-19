@@ -51,16 +51,13 @@ export default class RayCastleScraper extends BaseScraper {
           const tds = $(tr).find('td');
           // Column 0 = 1부 time, Column 1 = 2부 time
           tds.each((colIdx, td) => {
-            const timeText = $(td).text().trim();
-            if (!timeText || timeText === '') return;
-
-            const teeoff = this.formatTime(timeText);
-            if (!teeoff) return;
+            const timeText = $(td).text().replace(/\s/g, '');
+            if (!/^(?:[01]\d|2[0-3]):?[0-5]\d$/.test(timeText)) return;
 
             rows.push({
               date: this.dateDash,
               cc_name: '레이캐슬 골프&리조트',
-              teeoff,
+              teeoff: this.formatTime(timeText),
               course: courseName,
               price: '',
               event: '',
