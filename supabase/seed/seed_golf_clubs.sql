@@ -91,8 +91,8 @@ INSERT INTO golf_clubs (
 
 ('hilldeloci',
  '힐드로사이CC',
- 'https://www.skyvalley.co.kr',
- 'https://www.skyvalley.co.kr',
+ 'https://www.hilldeloci.co.kr',
+ 'https://www.hilldeloci.co.kr',
  'https://www.skyvalley.co.kr/hilldeloci/member/login',
  'https://www.skyvalley.co.kr/hilldeloci/reservation/golf',
  '/hilldeloci/member/loginChk',

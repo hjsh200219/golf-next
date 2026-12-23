@@ -8,6 +8,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./__tests__/setup.ts'],
+    // Node 25+ 의 전역 localStorage(값 undefined)가 jsdom 것을 가리지 않게 끈다
+    poolOptions: { forks: { execArgv: ['--no-experimental-webstorage'] } },
     include: ['__tests__/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
