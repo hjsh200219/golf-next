@@ -208,6 +208,7 @@ describe('getClubsByRegion', () => {
 describe('getRegionForClub', () => {
   it('returns region for known club', () => {
     expect(getRegionForClub('sonofelice')).toBe('강원');
+    expect(getRegionForClub('raycastle')).toBe('충청'); // 세종 전의면
   });
 
   it('returns null for unknown club', () => {

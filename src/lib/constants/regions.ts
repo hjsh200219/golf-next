@@ -11,7 +11,7 @@ export const REGIONS: Record<RegionKey, RegionInfo> = {
   경기남부: { label: '경기 남부', cities: ['용인', '안성', '이천', '여주'], description: '용인, 안성, 이천, 여주' },
   강원: { label: '강원', cities: ['춘천', '홍천', '원주', '고성', '정선'], description: '춘천, 홍천, 원주, 고성, 정선' },
   인천: { label: '인천', cities: ['영종', '강화', '청라'], description: '영종, 강화, 청라' },
-  충청: { label: '충청', cities: ['당진', '음성'], description: '당진, 음성' },
+  충청: { label: '충청', cities: ['당진', '음성', '세종'], description: '당진, 음성, 세종' },
   호남: { label: '호남', cities: ['나주', '여수', '순천'], description: '나주, 여수, 순천' },
   제주: { label: '제주', cities: ['제주'], description: '제주' },
 };
@@ -39,7 +39,6 @@ export const CLUB_REGION_MAP: Record<string, RegionKey> = {
   edenblue: '경기남부',
   golfzoncounty: '경기남부',
   southspring: '경기남부',
-  raycastle: '경기남부',
   thecrosby: '경기남부',
   cc360: '경기남부',
   skyvalley: '경기남부',
@@ -58,6 +57,7 @@ export const CLUB_REGION_MAP: Record<string, RegionKey> = {
   onetheclub: '인천',
 
   pinestone: '충청',
+  raycastle: '충청', // 세종
   rainbowhills: '충청',
 };
 
